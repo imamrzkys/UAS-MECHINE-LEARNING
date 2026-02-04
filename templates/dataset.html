@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Dataset Triage - Sistem Triage IGD{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
+<style>
+    .dataTables_wrapper .form-control, .dataTables_wrapper .form-select {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .dataTables_wrapper .dataTables_filter label, .dataTables_wrapper .dataTables_length label {
+        color: #fff;
+    }
+    .page-item .page-link {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: #fff;
+    }
+    .page-item.active .page-link {
+        background-color: #0dcaf0;
+        border-color: #0dcaf0;
+    }
+    .page-item.disabled .page-link {
+        background-color: rgba(255, 255, 255, 0.05);
+        color: #aaa;
+    }
+    .page-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    #dataset-table th, #dataset-table td {
+        text-align: center;
+        vertical-align: middle;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        <div class="page-header" data-aos="fade-up">
+            <h1 class="page-title">Dataset Triage Medis</h1>
+            <p class="page-subtitle">Data mentah yang digunakan untuk melatih dan mengevaluasi model Machine Learning.</p>
+        </div>
+
+        <div class="glass-card p-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="table-responsive">
+                    <table id="dataset-table" class="table table-hover table-striped glass-table" style="width:100%">
+                        <thead>
+                            <tr>
+                                {% for col in columns %}
+                                    <th>{{ col }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data akan diisi oleh DataTables -->
+                        </tbody>
+                    </table>
+                </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+<script>
+    $(document).ready(function() {
+                let table = $('#dataset-table').DataTable({
+            responsive: true,
+            dom: 'Bfrtip',
+            buttons: [
+                {
+                    extend: 'csvHtml5',
+                    text: '<i class="bi bi-download"></i> Unduh CSV',
+                    className: 'btn btn-info',
+                    titleAttr: 'Unduh data sebagai file CSV',
+                    title: 'dataset_triage_medis_{{ now | string | replace(" ", "_") | replace(":", "-") }}'
+                }
+            ],
+            "processing": true,
+            "serverSide": true,
+            "ajax": "/api/data",
+            "columns": [
+                {% for col in original_columns %}
+                    { "data": "{{ col }}" }{% if not loop.last %},{% endif %}
+                {% endfor %}
+            ],
+            "language": {
+                "search": "Cari:",
+                "lengthMenu": "Tampilkan _MENU_ entri",
+                "info": "Menampilkan _START_ sampai _END_ dari _TOTAL_ entri",
+                "infoEmpty": "Menampilkan 0 sampai 0 dari 0 entri",
+                "infoFiltered": "(difilter dari _MAX_ total entri)",
+                "processing": "<div class='spinner-border text-info' role='status'><span class='visually-hidden'>Memuat...</span></div>",
+                "zeroRecords": "Tidak ada data yang cocok ditemukan",
+                "paginate": {
+                    "first": "Pertama",
+                    "last": "Terakhir",
+                    "next": "&raquo;",
+                    "previous": "&laquo;"
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

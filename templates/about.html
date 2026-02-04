@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Tentang Sistem - Triage IGD{% endblock %}
+
+{% block content %}
+<section class="about-section">
+    <div class="container">
+        <div class="section-title text-center" data-aos="fade-up">
+            <h1>Tentang Sistem Triage IGD</h1>
+            <p>Platform Cerdas untuk Klasifikasi Pasien Gawat Darurat</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="about-card glass-card mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <h3><i class="bi bi-info-circle-fill"></i> Apa itu Sistem Triage IGD?</h3>
+                    <p>Sistem Triage IGD adalah aplikasi web berbasis Machine Learning yang dirancang untuk membantu tenaga medis di Instalasi Gawat Darurat (IGD) dalam mengklasifikasikan tingkat urgensi pasien secara cepat, objektif, dan akurat. Dengan menggunakan algoritma XGBoost yang telah dilatih dengan lebih dari 10,000 data rekam medis, sistem ini mampu memprediksi level triage berdasarkan tanda-tanda vital dan kondisi klinis pasien.</p>
+                </div>
+                <div class="about-card glass-card mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <h3><i class="bi bi-list-ol"></i> Empat Level Triage</h3>
+                    <p>Sistem ini mengklasifikasikan pasien ke dalam empat tingkat prioritas sesuai keluaran model:</p>
+                    <ul class="triage-levels-list">
+                        <li><span class="triage-dot triage-level-3"></span><strong>Emergensi / Resusitasi (Kritis):</strong> Kondisi mengancam nyawa atau berisiko cepat memburuk, memerlukan tindakan segera.</li>
+                        <li><span class="triage-dot triage-level-2"></span><strong>Urgent (Mendesak):</strong> Kondisi serius yang memerlukan evaluasi dalam beberapa jam.</li>
+                        <li><span class="triage-dot triage-level-1"></span><strong>Semi-Urgent (Semi Mendesak):</strong> Kondisi yang tidak terlalu parah, dapat menunggu lebih lama.</li>
+                        <li><span class="triage-dot triage-level-0"></span><strong>Non-Urgent (Tidak Mendesak):</strong> Kondisi minor yang dapat ditangani di luar IGD.</li>
+                    </ul>
+                </div>
+                <div class="about-card glass-card mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <h3><i class="bi bi-cpu-fill"></i> Spesifikasi Teknis</h3>
+                    <div class="tech-specs">
+                        <div class="spec-item"><strong>Algoritma:</strong> XGBoost Classifier</div>
+                        <div class="spec-item"><strong>Akurasi (F1-Macro):</strong> 93.29%</div>
+                        <div class="spec-item"><strong>Dataset:</strong> 10,000+ Rekam Medis</div>
+                        <div class="spec-item"><strong>Framework:</strong> Python Flask</div>
+                        <div class="spec-item"><strong>Libraries:</strong> Scikit-Learn, Pandas</div>
+                    </div>
+                </div>
+                <div class="disclaimer-card" data-aos="fade-up" data-aos-delay="400">
+                    <h4><i class="bi bi-exclamation-triangle-fill"></i> Disclaimer Medis</h4>
+                    <p>Sistem ini adalah alat pendukung keputusan dan tidak menggantikan penilaian klinis oleh tenaga medis profesional. Keputusan akhir mengenai perawatan pasien tetap menjadi tanggung jawab dokter.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

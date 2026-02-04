@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Sistem Triage IGD - Emergency Room Classification{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container text-center">
+        <div class="hero-content" data-aos="fade-up">
+            <span class="hero-badge">Akurasi Sistem: 93.29%</span>
+            <h1 class="hero-title">Sistem Pendukung Triage IGD</h1>
+            <p class="hero-subtitle">
+                Mendukung Keputusan Klinis yang Cepat & Akurat di Unit Gawat Darurat Menggunakan Machine Learning.
+            </p>
+            <a href="#form-section" class="btn-primary-triage btn-lg">Mulai Analisis Pasien</a>
+        </div>
+    </div>
+</section>
+
+<!-- Skeleton Loader Section -->
+<section id="skeleton-section" class="result-section skeleton-loader">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="result-card glass-card text-center" data-aos="zoom-in-up">
+                    <div class="result-header">
+                        <h2 class="skeleton-pulse" style="width: 60%; height: 36px; margin: 0 auto 2rem;"></h2>
+                    </div>
+                    <div class="skeleton-pulse" style="width: 300px; height: 80px; margin: 0 auto 1.5rem;"></div>
+                    <p class="skeleton-pulse" style="width: 80%; height: 24px; margin: 0 auto 2.5rem;"></p>
+                    <div class="result-details">
+                        <div class="detail-item">
+                             <h6 class="skeleton-pulse" style="width: 70%; height: 20px; margin-bottom: 0.5rem;"></h6>
+                             <p class="skeleton-pulse" style="width: 50%; height: 24px;"></p>
+                        </div>
+                        <div class="detail-item">
+                            <h6 class="skeleton-pulse" style="width: 80%; height: 20px; margin-bottom: 0.5rem;"></h6>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill skeleton-pulse" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Result Section -->
+{% if result %}
+<section id="result-section" class="result-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="result-card glass-card text-center" data-aos="zoom-in-up">
+                    <div class="result-header">
+                        <h2>Hasil Analisis Triage</h2>
+                    </div>
+                    <div class="result-level-badge triage-level-{{ result.level }}">
+                        {{ result.prediction|replace(": ", "<br>")|safe }}
+                    </div>
+                    <p class="result-description">{{ result.description }}</p>
+                    <div class="result-details">
+                        <div class="detail-item">
+                            <h6>Rekomendasi Klinis</h6>
+                            <ul class="list-unstyled text-white-75 small mt-2 text-start">
+                                {% for item in result.recommendation %}
+                                <li class="d-flex align-items-start mb-2">
+                                    <i class="bi bi-check-circle-fill text-primary me-2 mt-1"></i>
+                                    <span>{{ item }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="detail-item">
+                            <h6>Tingkat Kepercayaan Prediksi</h6>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" style="width: {{ result.confidence }};"></div>
+                            </div>
+                            <span>{{ result.confidence }}</span>
+                        </div>
+                    </div>
+                    <a href="#form-section" class="btn-primary-triage btn-lg mt-4 scroll-link">Lakukan Analisis Baru</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <div class="section-title text-center" data-aos="fade-up">
+            <h2>Platform Triage Cerdas</h2>
+            <p>Tingkatkan efisiensi dan akurasi keputusan klinis di lingkungan gawat darurat yang dinamis.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card glass-card">
+                    <div class="icon-box"><i class="bi bi-speedometer2"></i></div>
+                    <h3>Keunggulan Sistem</h3>
+                    <p>Analisis data pasien secara real-time untuk prediksi prioritas penanganan yang cepat dan objektif.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card glass-card">
+                    <div class="icon-box"><i class="bi bi-clipboard-data"></i></div>
+                    <h3>Validasi Model</h3>
+                    <p>Model divalidasi menggunakan dataset medis berskala besar untuk memastikan akurasi dan keandalan klinis.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card glass-card">
+                    <div class="icon-box"><i class="bi bi-heart-pulse"></i></div>
+                    <h3>Manfaat Klinis</h3>
+                    <p>Menyediakan alat bantu keputusan yang andal, memungkinkan tim medis fokus pada intervensi pasien.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Form Section -->
+<section id="form-section" class="form-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="glass-card p-0" data-aos="fade-up">
+                    <div class="form-card-header">
+                        <div>
+                            <h3>Formulir Data Pasien</h3>
+                            <p>Lengkapi data di bawah untuk memulai analisis triage.</p>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-triage-preset="mild">Kasus Ringan</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-triage-preset="critical">Kasus Kritis</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="fillSampleData()">Isi Data Contoh</button>
+                        </div>
+                        <div class="mt-2" style="max-width: 520px;">
+                            <select class="form-select form-select-sm" data-triage-example>
+                                <option value="">Pilih contoh validasi (target level)</option>
+                                <optgroup label="Level 0 - Tidak Urgen">
+                                    <option value="l0_1">L0 • Contoh 1</option>
+                                </optgroup>
+                                <optgroup label="Level 1 - Kurang Urgen">
+                                    <option value="l1_1">L1 • Contoh 1</option>
+                                </optgroup>
+                                <optgroup label="Level 2 - Urgensi">
+                                    <option value="l2_1">L2 • Contoh 1</option>
+                                </optgroup>
+                                <optgroup label="Level 3 - Emergensi / Resusitasi">
+                                    <option value="l3_1">L3 • Contoh 1</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="p-4 p-md-5">
+                        <form method="POST" id="triage-form" action="{{ url_for('index') }}">
+                            <!-- Sections -->
+                            <div class="row">
+                                <div class="col-lg-4 form-part">
+                                    <h5>1. Demografis</h5>
+                                    <div class="mb-3"><label for="age" class="form-label">Usia</label><input type="number" class="form-control" id="age" name="age" min="0" max="120" step="0.1" required placeholder="cth: 55"></div>
+                                    <div class="mb-3"><label for="arrival_mode" class="form-label">Mode Kedatangan</label><select class="form-select" id="arrival_mode" name="arrival_mode" required><option value="">Pilih...</option><option value="ambulance">Ambulans</option><option value="walk_in">Datang Sendiri</option><option value="wheelchair">Kursi Roda</option><option value="public_transport">Transportasi Umum</option></select></div>
+                                </div>
+                                <div class="col-lg-4 form-part">
+                                    <h5>2. Tanda Vital</h5>
+                                    <div class="mb-3"><label for="heart_rate" class="form-label">Detak Jantung (bpm)</label><input type="number" class="form-control" id="heart_rate" name="heart_rate" required placeholder="cth: 80"></div>
+                                    <div class="mb-3"><label for="systolic_blood_pressure" class="form-label">Tekanan Darah (mmHg)</label><input type="number" class="form-control" id="systolic_blood_pressure" name="systolic_blood_pressure" required placeholder="cth: 120"></div>
+                                    <div class="mb-3"><label for="body_temperature" class="form-label">Suhu Tubuh (°C)</label><input type="number" step="0.1" class="form-control" id="body_temperature" name="body_temperature" required placeholder="cth: 36.5"></div>
+                                </div>
+                                <div class="col-lg-4 form-part no-border">
+                                    <h5>3. Kondisi & Riwayat</h5>
+                                    <div class="mb-3"><label for="oxygen_saturation" class="form-label d-flex justify-content-between">Saturasi O2 <span id="oxygen_display">98%</span></label><input type="range" class="form-range" id="oxygen_saturation" name="oxygen_saturation" min="70" max="100" value="98" oninput="document.getElementById('oxygen_display').textContent = this.value + '%'"></div>
+                                    <div class="mb-3"><label for="pain_level" class="form-label d-flex justify-content-between">Skala Nyeri <span id="pain_display">0</span></label><input type="range" class="form-range" id="pain_level" name="pain_level" min="0" max="10" value="0" oninput="document.getElementById('pain_display').textContent = this.value"></div>
+                                    <div class="mb-3"><label for="chronic_disease_count" class="form-label">Jml. Penyakit Kronis</label><input type="number" class="form-control" id="chronic_disease_count" name="chronic_disease_count" min="0" required placeholder="cth: 1"></div>
+                                    <div class="mb-3"><label for="previous_er_visits" class="form-label">Kunjungan IGD (6 bln)</label><input type="number" class="form-control" id="previous_er_visits" name="previous_er_visits" min="0" required placeholder="cth: 0"></div>
+                                </div>
+                            </div>
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn-primary-triage btn-lg">Analisis Triage Sekarang</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="history-section" class="history-section">
+    <div class="container">
+        <div class="section-title text-center" data-aos="fade-up">
+            <h2>Riwayat Assessment</h2>
+            <p>Riwayat tersimpan di perangkat (client-side) untuk mempercepat input ulang.</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="glass-card history-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                        <h3 class="m-0">Daftar Riwayat</h3>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-history-export>Export CSV</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-history-clear>Hapus Riwayat</button>
+                        </div>
+                    </div>
+                    <div class="history-list" data-history-list></div>
+                    <div class="text-center text-muted mt-3" data-history-empty style="display:none;">Belum ada riwayat tersimpan.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function fillSampleData() {
+    showToast('Data contoh berhasil dimuat.', 'success');
+    document.getElementById('age').value = '79.2';
+    document.getElementById('arrival_mode').value = 'ambulance';
+    document.getElementById('heart_rate').value = '118';
+    document.getElementById('systolic_blood_pressure').value = '165';
+    const oxInput = document.getElementById('oxygen_saturation');
+    oxInput.value = '88';
+    document.getElementById('oxygen_display').textContent = '88%';
+    document.getElementById('body_temperature').value = '38.9';
+    const painInput = document.getElementById('pain_level');
+    painInput.value = '9';
+    document.getElementById('pain_display').textContent = '9';
+    document.getElementById('chronic_disease_count').value = '2';
+    document.getElementById('previous_er_visits').value = '1';
+  }
+
+  {% if result %}
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      const el = document.querySelector('#result-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 300);
+  });
+  {% endif %}
+</script>
+{% endblock %}

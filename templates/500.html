@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}500 - Internal Server Error{% endblock %}
+{% block content %}
+<section class="d-flex align-items-center justify-content-center min-vh-100 py-5">
+    <div class="container text-center">
+        <div class="display-1 text-danger mb-4"><i class="bi bi-exclamation-octagon-fill"></i></div>
+        <h1 class="display-4 fw-bold mb-3">500 - Internal Server Error</h1>
+        <p class="lead text-muted mb-4">{{ error if error else "Terjadi kesalahan pada server." }}</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary-modern">
+            <i class="bi bi-house-door-fill"></i> Kembali ke Home
+        </a>
+    </div>
+</section>
+{% endblock %}

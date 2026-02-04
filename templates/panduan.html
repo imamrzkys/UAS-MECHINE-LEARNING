@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Panduan Triage - Sistem Triage IGD{% endblock %}
+
+{% block content %}
+<section class="about-section">
+    <div class="container">
+        <div class="section-title text-center" data-aos="fade-up">
+            <h1>Panduan Level Triage</h1>
+            <p>Memahami Klasifikasi Prioritas Pasien di Unit Gawat Darurat</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="about-card glass-card mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <h3><span class="triage-dot triage-level-3"></span> Level 3: Emergensi / Resusitasi</h3>
+                    <p><strong>Kondisi:</strong> Kritis, mengancam nyawa atau berisiko cepat memburuk. Contoh: henti jantung/henti napas, syok berat, sesak napas berat, trauma mayor.</p>
+                    <p><strong>Tindakan:</strong> Aktivasi "Code Blue" bila perlu, intervensi ABC segera, oksigen/monitor jantung, resusitasi sesuai indikasi.</p>
+                </div>
+                <div class="about-card glass-card mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <h3><span class="triage-dot triage-level-2"></span> Level 2: Urgensi</h3>
+                    <p><strong>Kondisi:</strong> Serius, namun tanda-tanda vital masih stabil. Tidak ada ancaman nyawa segera, tetapi berisiko memburuk. Contoh: demam tinggi, nyeri perut hebat, patah tulang tertutup.</p>
+                    <p><strong>Tindakan:</strong> Penilaian oleh dokter dalam 30-60 menit, pemantauan tanda vital berkala, dan pemeriksaan diagnostik.</p>
+                </div>
+                <div class="about-card glass-card mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <h3><span class="triage-dot triage-level-1"></span> Level 1: Semi-Urgensi</h3>
+                    <p><strong>Kondisi:</strong> Tidak terlalu parah dan dapat menunggu. Tanda-tanda vital stabil dan risiko perburukan rendah. Contoh: luka ringan, infeksi saluran kemih tanpa komplikasi, migrain.</p>
+                    <p><strong>Tindakan:</strong> Dapat menunggu giliran setelah pasien dengan prioritas lebih tinggi ditangani. Penilaian oleh perawat atau dokter sesuai urutan.</p>
+                </div>
+                <div class="about-card glass-card mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <h3><span class="triage-dot triage-level-0"></span> Level 0: Tidak Urgen</h3>
+                    <p><strong>Kondisi:</strong> Minor, tidak memerlukan penanganan gawat darurat. Dapat ditangani di fasilitas perawatan primer atau rawat jalan. Contoh: batuk pilek biasa, luka lecet kecil, permintaan resep ulang.</p>
+                    <p><strong>Tindakan:</strong> Dapat diarahkan ke poliklinik atau diberikan edukasi untuk perawatan di rumah.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

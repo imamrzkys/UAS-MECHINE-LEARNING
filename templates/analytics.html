@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Analisis Data - Sistem Triage IGD{% endblock %}
+
+{% block content %}
+<section class="analytics-section">
+    <div class="container">
+        <div class="section-title text-center" data-aos="fade-up">
+            <h1>Analisis Data</h1>
+            <p>Wawasan Mendalam dari 10,000+ Data Pasien IGD</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="kpi-card glass-card"><i class="bi bi-people-fill"></i><div><div class="kpi-value">10,000+</div><div class="kpi-label">Total Pasien</div></div></div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="kpi-card glass-card"><i class="bi bi-check-circle-fill"></i><div><div class="kpi-value">93.29%</div><div class="kpi-label">Akurasi Model</div></div></div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="kpi-card glass-card"><i class="bi bi-speedometer"></i><div><div class="kpi-value">14</div><div class="kpi-label">Fitur Klinis</div></div></div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="kpi-card glass-card"><i class="bi bi-layers-fill"></i><div><div class="kpi-value">4</div><div class="kpi-label">Level Triage</div></div></div>
+            </div>
+        </div>
+        <div class="row g-4 mt-2">
+
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="500">
+                <div class="chart-card glass-card h-100"><h3>Distribusi Level Triage</h3><img src="{{ url_for('static', filename='images/triage_distribution.png') }}" alt="Distribusi Triage" class="img-fluid rounded"></div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="600">
+                <div class="chart-card glass-card h-100"><h3>Mode Kedatangan</h3><img src="{{ url_for('static', filename='images/arrival_mode_chart.png') }}" alt="Mode Kedatangan" class="img-fluid rounded"></div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="700">
+                <div class="chart-card glass-card h-100"><h3>Analisis Tanda Vital per Level</h3><img src="{{ url_for('static', filename='images/vital_signs_boxplot.png') }}" alt="Analisis Tanda Vital" class="img-fluid rounded w-100"></div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="800">
+                <div class="chart-card glass-card h-100"><h3>Matriks Korelasi</h3><img src="{{ url_for('static', filename='images/correlation_heatmap.png') }}" alt="Heatmap Korelasi" class="img-fluid rounded"></div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="900">
+                <div class="chart-card glass-card h-100"><h3>Demografi Usia</h3><img src="{{ url_for('static', filename='images/age_distribution.png') }}" alt="Distribusi Usia" class="img-fluid rounded"></div>
+            </div>
+            <div class="col-12" data-aos="fade-up" data-aos-delay="1000">
+                <div class="chart-card glass-card"><h3>Evaluasi Model XGBoost</h3><img src="{{ url_for('static', filename='images/model_summary.png') }}" alt="Ringkasan Model" class="img-fluid rounded w-100"></div>
+            </div>
+
+            <div class="col-12" data-aos="fade-up" data-aos-delay="1050">
+                <div class="chart-card glass-card">
+                    <h3>Perbandingan ROC: XGBoost vs Logistic Regression</h3>
+                    {% if comparison and comparison.roc_image_available %}
+                    <img src="{{ url_for('static', filename='images/roc_compare.png') }}" alt="ROC Comparison" class="img-fluid rounded w-100">
+                    {% else %}
+                    <div class="text-white-50">Grafik ROC perbandingan belum tersedia.</div>
+                    {% endif %}
+
+                    {% if comparison %}
+                    <div class="table-responsive mt-3">
+                        <table class="table table-dark table-striped align-middle mb-0" style="--bs-table-bg: transparent; --bs-table-striped-bg: rgba(255,255,255,0.03);">
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th class="text-end">Accuracy</th>
+                                    <th class="text-end">F1-Macro</th>
+                                    <th class="text-end">AUC (Micro)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>XGBoost</strong></td>
+                                    <td class="text-end">{{ '%.3f'|format(comparison.xgb_accuracy) }}</td>
+                                    <td class="text-end">{{ '%.3f'|format(comparison.xgb_f1_macro) }}</td>
+                                    <td class="text-end">{{ '%.3f'|format(comparison.xgb_auc_micro) }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Logistic Regression</strong></td>
+                                    <td class="text-end">{{ '%.3f'|format(comparison.lr_accuracy) }}</td>
+                                    <td class="text-end">{{ '%.3f'|format(comparison.lr_f1_macro) }}</td>
+                                    <td class="text-end">{{ '%.3f'|format(comparison.lr_auc_micro) }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-12" data-aos="fade-up" data-aos-delay="1100">
+                <div class="chart-card glass-card"><h3>Visualisasi 3D Interaktif</h3><iframe src="{{ url_for('static', filename='images/interactive_3d_scatter.html') }}" class="interactive-viz w-100" frameborder="0"></iframe></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+{% endblock %}
