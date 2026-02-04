@@ -19,7 +19,8 @@ def inject_now():
     return {'now': datetime.datetime.utcnow()}
 
 # Load model saat aplikasi start
-MODEL_PATH = 'best_triage_model.joblib'
+APP_ROOT = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(APP_ROOT, 'best_triage_model.joblib')
 model = None
 
 try:
